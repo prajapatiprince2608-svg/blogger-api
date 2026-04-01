@@ -6,7 +6,12 @@ const { google } = require("googleapis");
 const app = express();
 app.use(express.json());
 
-// 🔐 ENV variables
+/* ✅ ROOT ROUTE (wake ke liye) */
+app.get("/", (req, res) => {
+  res.send("Server is running 💀");
+});
+
+/* 🔐 ENV variables */
 const CLIENT_ID = process.env.CLIENT_ID;
 const CLIENT_SECRET = process.env.CLIENT_SECRET;
 const REDIRECT_URI = "http://localhost";
@@ -28,6 +33,7 @@ const blogger = google.blogger({
   auth
 });
 
+/* ✅ MAIN ROUTE (sirf 1 baar) */
 app.post("/run", async (req, res) => {
   try {
     const content = req.body.content || "Test content";
@@ -49,6 +55,7 @@ app.post("/run", async (req, res) => {
   }
 });
 
+/* ✅ SERVER START */
 app.listen(3000, () => {
-  console.log("🔥 API running on 3000");
+  console.log("🔥 Server running on port 3000");
 });
